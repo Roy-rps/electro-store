@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Your cart{% endblock %}
+{% block content %}
+<h1>Your cart</h1>
+{% if not items %}
+  <p class="empty">Your cart is empty. <a href="{{ url_for('index') }}">Browse products</a></p>
+{% else %}
+<table class="lines">
+  <tr><th>Product</th><th>Price</th><th>Quantity</th><th>Subtotal</th></tr>
+  {% for it in items %}
+  <tr>
+    <td><a href="{{ url_for('product', pid=it.p._id) }}">{{ it.p.name }}</a></td>
+    <td>{{ it.p.price|inr }}</td>
+    <td>
+      <form method="post" action="{{ url_for('cart_update', pid=it.p._id) }}" class="inline">
+        <input type="number" name="qty" value="{{ it.qty }}" min="0" max="{{ it.p.stock }}" aria-label="Quantity">
+        <button class="link">Update</button>
+      </form>
+    </td>
+    <td>{{ it.sub|inr }}</td>
+  </tr>
+  {% endfor %}
+  <tr class="total"><td colspan="3">Total</td><td>{{ total|inr }}</td></tr>
+</table>
+<p class="hint">Set a quantity to 0 to remove an item.</p>
+<a class="btn" href="{{ url_for('checkout') }}">Go to checkout</a>
+{% endif %}
+{% endblock %}

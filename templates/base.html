@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Bench Electronics{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="{{ url_for('index') }}">Bench Electronics</a>
+  <form class="search" action="{{ url_for('index') }}">
+    <input type="search" name="q" value="{{ request.args.get('q', '') }}" placeholder="Search phones, laptops, audio" aria-label="Search products">
+    <button>Search</button>
+  </form>
+  <a class="cartlink" href="{{ url_for('cart') }}">Cart ({{ cart_count }})</a>
+</header>
+<main>
+  {% with msgs = get_flashed_messages() %}
+    {% for m in msgs %}<p class="flash" role="status">{{ m }}</p>{% endfor %}
+  {% endwith %}
+  {% block content %}{% endblock %}
+</main>
+<footer class="foot">Bench Electronics. A Flask and MongoDB demo store.</footer>
+</body>
+</html>

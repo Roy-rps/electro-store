@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Order placed{% endblock %}
+{% block content %}
+<h1>Order placed</h1>
+<p>Thanks, {{ order.customer.name }}. Your order number is <strong>{{ order._id }}</strong>.</p>
+<table class="lines">
+  <tr><th>Product</th><th>Quantity</th><th>Subtotal</th></tr>
+  {% for it in order['items'] %}
+  <tr><td>{{ it.name }}</td><td>{{ it.qty }}</td><td>{{ (it.price * it.qty)|inr }}</td></tr>
+  {% endfor %}
+  <tr class="total"><td colspan="2">Total</td><td>{{ order.total|inr }}</td></tr>
+</table>
+<p>Delivering to: {{ order.customer.address }}</p>
+<a class="btn" href="{{ url_for('index') }}">Keep shopping</a>
+{% endblock %}

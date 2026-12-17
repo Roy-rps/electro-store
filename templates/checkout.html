@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Checkout{% endblock %}
+{% block content %}
+<h1>Checkout</h1>
+<div class="checkout">
+  <form method="post" class="form">
+    <label>Full name <input name="name" value="{{ customer.get('name', '') }}" required></label>
+    <label>Phone number <input name="phone" value="{{ customer.get('phone', '') }}" required></label>
+    <label>Delivery address <textarea name="address" rows="4" required>{{ customer.get('address', '') }}</textarea></label>
+    <button class="btn">Place order</button>
+  </form>
+  <aside class="summary">
+    <h2>Order summary</h2>
+    {% for it in items %}
+      <p>{{ it.qty }} × {{ it.p.name }}<span>{{ it.sub|inr }}</span></p>
+    {% endfor %}
+    <p class="total">Total<span>{{ total|inr }}</span></p>
+  </aside>
+</div>
+{% endblock %}

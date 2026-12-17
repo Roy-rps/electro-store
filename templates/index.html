@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <h1>Electronics, tested on the bench first.</h1>
+  <p>Phones, laptops, audio and more. Every listing shows real specs, not slogans.</p>
+</section>
+
+<div class="filters">
+  <nav class="chips" aria-label="Categories">
+    <a class="{{ '' if category else 'on' }}" href="{{ url_for('index', q=q, sort=sort) }}">All</a>
+    {% for c in categories %}
+      <a class="{{ 'on' if c == category else '' }}" href="{{ url_for('index', q=q, category=c, sort=sort) }}">{{ c }}</a>
+    {% endfor %}
+  </nav>
+  <form method="get" class="sort">
+    <input type="hidden" name="q" value="{{ q }}">
+    <input type="hidden" name="category" value="{{ category }}">
+    <label>Sort
+      <select name="sort" onchange="this.form.submit()">
+        <option value="">Featured</option>
+        <option value="low" {{ 'selected' if sort == 'low' }}>Price, low to high</option>
+        <option value="high" {{ 'selected' if sort == 'high' }}>Price, high to low</option>
+        <option value="rating" {{ 'selected' if sort == 'rating' }}>Top rated</option>
+      </select>
+    </label>
+  </form>
+</div>
+
+{% if not products %}
+  <p class="empty">No products match. Clear the search or pick another category.</p>
+{% endif %}
+
+<div class="grid">
+{% for p in products %}
+  <article class="card">
+    <a href="{{ url_for('product', pid=p._id) }}" class="tile cat-{{ p.category|lower }}">{{ p.brand }}</a>
+    <div class="body">
+      <h2><a href="{{ url_for('product', pid=p._id) }}">{{ p.name }}</a></h2>
+      <p class="spec">{{ p.specs.values()|list|first }} · {{ (p.specs.values()|list)[1] }}</p>
+      <p class="price">{{ p.price|inr }}</p>
+      <p class="meta">Rated {{ p.rating }} / 5 ·
+        {% if p.stock == 0 %}<span class="out">Out of stock</span>{% else %}{{ p.stock }} in stock{% endif %}</p>
+      {% if p.stock > 0 %}
+      <form method="post" action="{{ url_for('cart_add', pid=p._id) }}">
+        <button class="btn">Add to cart</button>
+      </form>
+      {% endif %}
+    </div>
+  </article>
+{% endfor %}
+</div>
+{% endblock %}
